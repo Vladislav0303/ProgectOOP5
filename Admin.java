@@ -42,7 +42,8 @@ public class Admin extends Site {
         } else if (chose == 4) {
             aboutOfProduct();
         } else if (chose == 5) {
-            Response.checkComm();
+            Response response = new Response();
+            response.checkComm();
         } else if (chose == 6) {
             Sklad sk = new Sklad();
             sk.entersklad();

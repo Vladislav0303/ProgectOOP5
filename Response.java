@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class Response extends Product {
     public String commentary;
     public byte rating;
-    protected static String databaseOfComm = "databaseOfComm.txt";
+    protected String databaseOfComm = "databaseOfComm.txt";
 
     public Response() {
 
@@ -76,7 +76,7 @@ public class Response extends Product {
             System.out.println("Такого продукту немає!");
         }
     }
-    public static void checkComm() {
+    public void checkComm() {
         try (BufferedReader br = new BufferedReader(new FileReader(databaseOfComm))){
             String ln;
             while ((ln = br.readLine()) != null) {

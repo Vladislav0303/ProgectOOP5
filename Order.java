@@ -2,7 +2,7 @@ import java.util.Arrays;
 
 public class Order extends Basket{
     private int numOfOrder;
-    private static String databaseOfOrders = "databaseOfOrders.txt";
+    private String databaseOfOrders = "databaseOfOrders.txt";
 
     public Order() {
 
@@ -23,7 +23,7 @@ public class Order extends Basket{
     }
 
     public void setDatabaseOfOrders(String databaseOfOrders) {
-        Order.databaseOfOrders = databaseOfOrders;
+        this.databaseOfOrders = databaseOfOrders;
     }
 
     public int getNumOfOrder() {

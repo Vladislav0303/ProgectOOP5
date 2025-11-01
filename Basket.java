@@ -2,8 +2,8 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class Basket extends Product {
-    public String[] NameProduct = new String[10];
-    public int[] countOfProduct = new int[100];
+    public static String[] NameProduct = new String[10];
+    public static int[] countOfProduct = new int[100];
     protected int costofProduct;
 
     public Basket() {

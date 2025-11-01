@@ -4,7 +4,7 @@ public class Pay extends Basket{
     public String Typeofpay;
     private double cost;
     public String typeofbank;
-    private static double persant = 1.20;
+    private final double persant = 1.20;
 
     public Pay() {
 

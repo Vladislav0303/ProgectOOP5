@@ -5,12 +5,12 @@ public class Sklad {
     private String nameOfSklad;
     private Boolean isavailability;
     protected int countOfProduct;
-    private static String databaseOfSklad = "databaseOfSklad.txt";
+    private String databaseOfSklad = "databaseOfSklad.txt";
 
     public Sklad() {
 
     }
-    public static void infosklad() {
+    public void infosklad() {
         try (BufferedReader br = new BufferedReader(new FileReader(databaseOfSklad))){
             String ln;
             while ((ln = br.readLine()) != null) {

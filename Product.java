@@ -2,12 +2,12 @@ import java.io.*;
 import java.util.Scanner;
 
 public class Product {
-    protected static String nameProduct = "1.Iphone X\n" + "2.Ipad 4\n" + "3.Samsung S24\n" + "4.Oppo A53";
+    protected String nameProduct = "1.Iphone X\n" + "2.Ipad 4\n" + "3.Samsung S24\n" + "4.Oppo A53";
     protected int countOfProduct;
     protected int cost;
     protected String characteristic;
     protected byte rating;
-    private static String databaseProducts = "test.txt";
+    private String databaseProducts = "test.txt";
 
     public Product() {
 
@@ -103,7 +103,7 @@ public class Product {
     }
 
     public void setNameProduct(String nameProduct) {
-        Product.nameProduct = nameProduct;
+        this.nameProduct = nameProduct;
     }
 
     public double getCost() {
@@ -143,6 +143,6 @@ public class Product {
     }
 
     public void setDatabaseProducts(String databaseProducts) {
-        Product.databaseProducts = databaseProducts;
+        this.databaseProducts = databaseProducts;
     }
 }

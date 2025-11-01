@@ -7,7 +7,7 @@ public class Delivery {
     private String typeofdelivery;
     private String typeofcountry;
     private String region;
-    private static String databaseOfDelivery = "databaseOfDelivery.txt";
+    private String databaseOfDelivery = "databaseOfDelivery.txt";
 
     public Delivery() {
 
@@ -32,18 +32,8 @@ public class Delivery {
                 bw.write("Тип доставки: " + typeofdelivery + " Назва країни: " + typeofcountry + " Регіон:" + region + " Адреса: " + adress);
                 bw.newLine();
         } else if (chose == 2) {
-            typeofdelivery = "Ви обрали поштою.";
-            System.out.println(typeofdelivery);
-            System.out.println("Введіть назву країни: ");
-            typeofcountry = sc.nextLine();
-            System.out.println("Введіть регіон куди доставити: ");
-            region = sc.nextLine();
-            System.out.println("Введіть адресу куди доставити: ");
-            String adress = sc.nextLine();
-            System.out.println(typeofdelivery + "\nВаш регіон: " + region + "\nВаша адреса: " + adress);
-                bw.write("Тип доставки: " + typeofdelivery + " Назва країни: " + typeofcountry + " Регіон:" + region + " Адреса: " + adress);
-                bw.newLine();
-            Sklad.infosklad();
+            Mail ml = new Mail();
+            ml.mail();
         }
     } catch (IOException e) {
             System.out.println(e.getMessage());
@@ -79,6 +69,6 @@ public class Delivery {
     }
 
     public void setDatabaseOfDelivery(String databaseOfDelivery) {
-        Delivery.databaseOfDelivery = databaseOfDelivery;
+        this.databaseOfDelivery = databaseOfDelivery;
     }
 }

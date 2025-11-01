@@ -2,8 +2,8 @@ import java.io.*;
 import java.util.Scanner;
 
 
-public class Site {
-    private static String database = "c.txt";
+public class Site extends Client{
+    private String database = "c.txt";
     private static String communications = "Discord " + "Twitch " + "YouTube " + "Telegram " + "X" + "\n";
     Client cl = new Client();
 
@@ -37,16 +37,16 @@ public class Site {
         System.out.println("Введіть ім'я: ");
         cl.nameClient = scanner.nextLine();
         System.out.println("Введіть пароль: ");
-        cl.password = scanner.nextLine();
+        password = scanner.nextLine();
         autorizationOnSite();
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(database, true))){
-            bw.write(cl.nameClient + " " + cl.password + "\n");
+            bw.write(cl.nameClient + " " + password + "\n");
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }
-        setDatabase(cl.nameClient + " " + cl.password);
+        setDatabase(cl.nameClient + " " + password);
         if(cl.nameClient.equals(admin.NameAdmin)) {
-            if(cl.password.equals(admin.getPasswordAdmin())) {
+            if(password.equals(admin.getPasswordAdmin())) {
                 System.out.println("Ви увійшли як Адмін");
                 admin.posibilities();
             } else {
@@ -55,8 +55,8 @@ public class Site {
             }
         }
     }
-    public static void checkdatabaseOfClients() {
-        try (BufferedReader br = new BufferedReader(new FileReader(database))){
+    public void checkdatabaseOfClients() {
+        try (BufferedReader br = new BufferedReader(new FileReader(getDatabase()))){
             String ln;
             while ((ln = br.readLine()) != null) {
                 System.out.println(ln);
@@ -66,17 +66,12 @@ public class Site {
         }
     }
 
-    public static void main(String[] args) {
-        Site s = new Site();
-        s.site();
-    }
-
     public String getDatabase() {
         return database;
     }
 
     public void setDatabase(String database) {
-        Site.database = database;
+        this.database = database;
     }
 
     public String getCommunications() {
@@ -84,6 +79,6 @@ public class Site {
     }
 
     public void setCommunications(String communications) {
-        Site.communications = communications;
+        this.communications = communications;
     }
 }
